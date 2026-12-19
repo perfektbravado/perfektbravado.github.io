@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sameer Kumar, mathematics PhD student at Caltech. Research in probability, random matrix theory and stochastic PDEs.">
+  <title>Sameer Kumar · Mathematics</title>
+  <!-- All the styling lives here. Change the colors and fonts below to personalize the site. -->
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #faf9f6;
+      --ink: #252824;
+      --muted: #606762;
+      --line: #dcded6;
+      --accent: #225d56;
+      --accent-hover: #123e39;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+    body { margin: 0; background: var(--background); color: var(--ink);
+      font-family: var(--serif); font-size: 17px; line-height: 1.65; }
+    a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+    a:hover { color: var(--accent-hover); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    header { border-bottom: 1px solid var(--line); }
+    .nav { max-width: 1130px; margin: 0 auto; padding: 17px 32px; display: flex;
+      justify-content: space-between; align-items: center; gap: 20px; font-family: var(--sans); }
+    .name-link { font-weight: 650; color: var(--ink); text-decoration: none; font-size: 15px; }
+    nav { display: flex; flex-wrap: wrap; gap: 12px 26px; font-size: 14px; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--accent); text-decoration: underline; }
+    .layout { max-width: 1130px; padding: 54px 32px 60px; margin: 0 auto;
+      display: grid; grid-template-columns: minmax(0, 255px) minmax(0, 1fr); gap: 58px; align-items: start; }
+    .sidebar { font-family: var(--sans); font-size: 13px; line-height: 1.65; }
+    .portrait { width: 100%; height: auto; display: block; border-radius: 3px; }
+    .affiliation { margin: 19px 0 0; font-size: 14px; font-weight: 650; }
+    .muted { color: var(--muted); }
+    .sidebar .muted { margin-top: 4px; }
+    .contact { margin-top: 23px; padding-top: 17px; border-top: 1px solid var(--line); }
+    .contact p { margin: 0 0 12px; overflow-wrap: anywhere; }
+    .contact strong { display: block; font-weight: 600; }
+    main { min-width: 0; }
+    h1, h2, h3 { font-weight: 500; line-height: 1.2; margin: 0; }
+    h1 { font-size: clamp(39px, 5vw, 55px); letter-spacing: -.045em; }
+    .subtitle { color: var(--muted); font-family: var(--sans); font-size: 15px; margin: 9px 0 28px; }
+    p { margin: 0 0 15px; }
+    .intro p:last-child { margin-bottom: 0; }
+    section { border-top: 1px solid var(--line); padding-top: 25px; margin-top: 30px; }
+    h2 { font-size: 29px; letter-spacing: -.025em; margin-bottom: 15px; }
+    h3 { font-size: 19px; font-weight: 600; }
+    .entry { padding: 15px 0; }
+    .entry + .entry { border-top: 1px solid var(--line); }
+    .entry h3 a { text-decoration: none; }
+    .entry h3 a:hover { text-decoration: underline; }
+    .meta { font-family: var(--sans); color: var(--muted); font-size: 13px; margin: 5px 0 7px; }
+    .description { font-size: 16px; margin: 0; line-height: 1.55; }
+    .notes { margin: 9px 0 0; padding-left: 21px; font-size: 16px; }
+    .notes li { padding: 1px 0; }
+    .notes li::marker { color: var(--muted); }
+    footer { max-width: 1130px; margin: 0 auto; padding: 0 32px 30px;
+      font-family: var(--sans); font-size: 12px; color: var(--muted); }
+    footer p { margin: 0; padding-top: 16px; border-top: 1px solid var(--line); }
+    @media (max-width: 760px) {
+      .nav { padding: 15px 22px; flex-wrap: wrap; }
+      nav { gap: 12px 20px; }
+      .layout { padding: 30px 22px 40px; grid-template-columns: 1fr; gap: 24px; }
+      .sidebar { display: grid; grid-template-columns: minmax(0, 155px) minmax(0, 1fr);
+        gap: 0 20px; align-items: start; }
+      .portrait { grid-row: span 2; }
+      .affiliation { margin-top: 0; }
+      .contact { margin-top: 10px; padding-top: 9px; }
+      .contact p { margin-bottom: 7px; }
+      h1 { font-size: 43px; }
+      footer { padding: 0 22px 24px; }
+    }
+    @media (max-width: 400px) {
+      .sidebar { grid-template-columns: 112px minmax(0, 1fr); gap: 0 14px; }
+      .nav { gap: 10px; }
+      nav { gap: 10px 17px; }
+      body { font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      body { background: white; font-size: 12pt; }
+      header, footer { display: none; }
+      .layout { padding: 0; grid-template-columns: 155px 1fr; gap: 24px; }
+      .entry { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header id="top">
+    <div class="nav">
+      <a class="name-link" href="#top">Sameer Kumar</a>
+      <nav aria-label="Main navigation">
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#teaching">Teaching</a>
+        <a href="https://drive.google.com/file/d/1DIZ57YLy9N1X7ZtWNuBhnLafh_AO2Ytj/view?usp=drive_link">CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- PROFILE: replace portrait.jpg with a new photo of the same name when needed. -->
+    <aside class="sidebar" aria-label="Contact information">
+      <img class="portrait" src="portrait.jpg" width="1280" height="849" alt="Portrait of Sameer Kumar">
+      <div>
+        <p class="affiliation">California Institute of Technology</p>
+        <p class="muted">Department of Mathematics</p>
+      </div>
+      <div class="contact">
+        <p><strong>Email</strong>s[last name][2+3]@caltech.edu</p>
+        <p><a href="https://drive.google.com/file/d/1DIZ57YLy9N1X7ZtWNuBhnLafh_AO2Ytj/view?usp=drive_link">Curriculum vitae</a></p>
+      </div>
+    </aside>
+
+    <main>
+      <!-- ABOUT: update your biography here. -->
+      <div class="intro">
+        <h1>Sameer Kumar</h1>
+        <p class="subtitle">PhD student in Mathematics · Caltech</p>
+        <p>I am a mathematics PhD student at <a href="https://pma.caltech.edu/research-and-academics/mathematics">Caltech</a>, advised by <a href="https://web.lfzhang.com/">Lingfu Zhang</a>. My research is in probability, particularly random matrix theory and its applications.</p>
+        <p>I received my BS in Physics and Mathematics, specializing in theoretical physics, from the <a href="https://en.wikipedia.org/wiki/Moscow_Institute_of_Physics_and_Technology">Moscow Institute of Physics and Technology</a> (DGAP).</p>
+      </div>
+
+      <!-- RESEARCH: update your interests here. -->
+      <section id="research" aria-labelledby="research-heading">
+        <h2 id="research-heading">Research</h2>
+        <p>My thesis concerns universality for random lozenge tilings, using methods from random matrix theory and stochastic differential equations. I also have ongoing projects in stochastic dispersive PDEs and percolation.</p>
+        <p>Previously, I worked on mathematical relativity and gravity at MIPT under <a href="https://sites.google.com/view/emusaev/">Edvard Musaev</a>, with <a href="https://www.union.edu/mathematics/faculty-staff/jeffrey-jauregui">Jeffrey Jauregui</a> as co-advisor.</p>
+      </section>
+
+      <!-- PUBLICATIONS: copy an article block below to add a new paper. -->
+      <section id="publications" aria-labelledby="publications-heading">
+        <h2 id="publications-heading">Publications &amp; preprints</h2>
+        <article class="entry">
+          <h3><a href="https://arxiv.org/abs/2306.15322">Proof of the bounded conformal conjecture</a></h3>
+          <p class="meta">Sameer Kumar · 2023 (revised 2025) · arXiv:2306.15322</p>
+          <p class="description">A proof of the bounded conformal conjecture in mathematical relativity, assuming boundedness of the harmonic conformal factor, without a finiteness assumption on minimal area enclosures.</p>
+        </article>
+        <article class="entry">
+          <h3><a href="https://arxiv.org/abs/2301.11963">On 10 dimensional Exceptional Drinfel'd Algebras</a></h3>
+          <p class="meta">Sameer Kumar and Edvard T. Musaev · PTEP, 2023 · arXiv:2301.11963</p>
+          <p class="description">Classification of ten-dimensional exceptional Drinfel'd algebras and the study of dualities relating the corresponding backgrounds.</p>
+        </article>
+      </section>
+
+      <!-- TEACHING: course pages and PDFs can stay linked from Google Drive or be replaced by local PDF paths. -->
+      <section id="teaching" aria-labelledby="teaching-heading">
+        <h2 id="teaching-heading">Teaching &amp; lecture notes</h2>
+        <article class="entry">
+          <h3>Statistical Inference</h3>
+          <p class="meta">Ma 3 · Caltech · Winter 2025</p>
+          <p class="description">Notes from the second half of the undergraduate probability and statistics course.</p>
+          <ol class="notes">
+            <li><a href="https://drive.google.com/file/d/1sFy0RxFQQDnIZuYOekf2MM93FfTtP_U4/view?usp=drive_link">Sampling estimates and useful test distributions</a></li>
+            <li><a href="https://drive.google.com/file/d/1Wl4bYD0usCW0C3v1wnx_gT1POU-vxHOA/view?usp=drive_link">Hypothesis testing, parametric tests and confidence intervals</a></li>
+            <li><a href="https://drive.google.com/file/d/1apx90em9mSk2OZIpuHWzLwiRakG1sd1p/view?usp=drive_link">Non-parametric tests</a></li>
+            <li>Linear regression (<a href="https://stats.ox.ac.uk/~myers/stats_materials/pdf_notes/linmod.pdf">Oxford handout</a>)</li>
+          </ol>
+        </article>
+        <article class="entry">
+          <h3><a href="https://drive.google.com/file/d/1P6e9ZT-rQgQcXxcv32cJAeSU27BeCMxs/view?usp=drive_link">Advanced Probability: Topics in Random Matrix Theory</a></h3>
+          <p class="meta">Ma 140B · Caltech · Winter 2025</p>
+        </article>
+        <article class="entry">
+          <h3>Mass Bounds in General Relativity</h3>
+          <p class="meta">MIPT · Moscow · Winter 2023</p>
+          <p class="description">A three-seminar mini-series on mass estimates in general relativity.</p>
+          <ol class="notes">
+            <li><a href="https://sites.google.com/view/samkumar/mass-estimates-in-general-relativty/lecture-1">The Riemannian Penrose inequality</a></li>
+            <li><a href="https://sites.google.com/view/samkumar/mass-estimates-in-general-relativty/lecture-2">Zero area singularities</a></li>
+            <li>Third lecture: see <a href="https://arxiv.org/abs/2306.15322">arXiv:2306.15322</a></li>
+          </ol>
+        </article>
+      </section>
+    </main>
+  </div>
+  <footer><p>Sameer Kumar · <a href="#top">Back to top</a></p></footer>
+</body>
+</html>
